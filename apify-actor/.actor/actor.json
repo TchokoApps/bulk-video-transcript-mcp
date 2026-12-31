@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-video-transcript",
+  "title": "YouTube and TikTok Transcripts in Bulk",
+  "description": "Transcripts of whole YouTube channels, playlists and TikTok profiles, or of single videos. One row per video with text, link, length and status.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "storages": { "dataset": "./dataset_schema.json" }
+}

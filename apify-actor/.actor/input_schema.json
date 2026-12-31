@@ -1,0 +1,82 @@
+{
+  "title": "YouTube and TikTok Transcripts in Bulk",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Links",
+      "type": "array",
+      "description": "Links to YouTube channels, playlists or videos, or to TikTok profiles or videos. A bare @name means a YouTube channel.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.youtube.com/@NASA"
+      ],
+      "minItems": 1,
+      "maxItems": 1000
+    },
+    "apiKey": {
+      "title": "Bulk Video Transcript API key",
+      "type": "string",
+      "description": "Create a free account at https://bulkvideotranscript.com/app and make a key on the page MCP & API. Your first 30 transcripts are free, without a card.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "maxVideos": {
+      "title": "Max videos per link",
+      "type": "integer",
+      "description": "For channels, playlists and profiles. The newest videos of a channel come first. One run holds up to 1,000 videos in total.",
+      "default": 10,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "startAt": {
+      "title": "Start at video number",
+      "type": "integer",
+      "description": "1 is the first video. For more than 1,000 videos, run again with 1001, then 2001.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "content": {
+      "title": "Channel content",
+      "type": "string",
+      "description": "Which part of a YouTube channel to read.",
+      "editor": "select",
+      "default": "videos",
+      "enum": [
+        "videos",
+        "shorts",
+        "live"
+      ],
+      "enumTitles": [
+        "Videos",
+        "Shorts",
+        "Past live streams"
+      ]
+    },
+    "language": {
+      "title": "Caption language",
+      "type": "string",
+      "description": "A code such as en, es, de or fr. If a video has no captions in it, you get the ones it has. Leave empty for English on YouTube and the original language on TikTok.",
+      "editor": "textfield",
+      "pattern": "^$|^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$"
+    },
+    "listen": {
+      "title": "TikTok: listen when there are no captions",
+      "type": "boolean",
+      "description": "Transcribes the sound. Costs 2 more credits for each started minute.",
+      "default": false
+    },
+    "includeSegments": {
+      "title": "Include timestamps",
+      "type": "boolean",
+      "description": "Adds a list of lines with start time and length to every row.",
+      "default": false
+    }
+  },
+  "required": [
+    "urls",
+    "apiKey"
+  ]
+}

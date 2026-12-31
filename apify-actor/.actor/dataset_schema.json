@@ -1,0 +1,112 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Title of the video"
+      },
+      "channel": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Name of the channel or profile"
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Link to the video"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "done, cached (already in your library), no_captions, failed, no_credits or stopped"
+      },
+      "words": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Number of words"
+      },
+      "duration": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Length in seconds"
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The full transcript"
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why there is no transcript"
+      },
+      "video_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Id of the video"
+      },
+      "segments": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Lines with start and duration in seconds"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Transcripts",
+      "transformation": {
+        "fields": [
+          "title",
+          "channel",
+          "url",
+          "status",
+          "words",
+          "duration",
+          "text"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "Link",
+            "format": "link"
+          },
+          "duration": {
+            "label": "Seconds",
+            "format": "number"
+          },
+          "words": {
+            "label": "Words",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}
